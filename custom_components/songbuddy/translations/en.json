@@ -47,13 +47,13 @@
       "message": "Failed to {action}: {error}"
     },
     "invalid_option": {
-      "message": "'{option}' is not an available option for {setting}"
+      "message": "{option} is not an available option for {setting}"
     },
     "invalid_sound_mode": {
-      "message": "'{sound_mode}' is not an available sound mode"
+      "message": "{sound_mode} is not an available sound mode"
     },
     "invalid_source": {
-      "message": "'{source}' is not an available source"
+      "message": "{source} is not an available source"
     },
     "invalid_update_version": {
       "message": "Firmware version {version} is not the available update"
