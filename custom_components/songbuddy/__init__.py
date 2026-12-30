@@ -1,4 +1,4 @@
-"""The songpal component."""
+"""The Songbuddy integration."""
 
 import asyncio
 from typing import Any
@@ -15,7 +15,6 @@ from homeassistant.helpers.typing import ConfigType
 
 from .const import CONF_ENDPOINT, DOMAIN, PLATFORMS
 from .coordinator import SongpalConfigEntry, SongpalCoordinator
-from .services import async_setup_services
 
 SONGPAL_CONFIG_SCHEMA = probatio.Schema(
     {
@@ -37,9 +36,13 @@ INTEGRATION_TITLE = "Songbuddy"
 
 
 async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
-    """Set up songpal environment."""
-    async_setup_services(hass)
+    """Set up Songbuddy from YAML, importing it into config entries.
 
+    Songbuddy registers no actions of its own: every device setting is an
+    entity, and the media player covers sound mode and source. The
+    set_sound_setting action inherited from Core Songpal was removed in
+    0.3.0 as a compatibility remnant.
+    """
     if (conf := config.get(DOMAIN)) is None:
         return True
     hass.async_create_task(_async_import_yaml(hass, conf))
@@ -105,7 +108,9 @@ async def _async_import_yaml(
 async def async_setup_entry(hass: HomeAssistant, entry: SongpalConfigEntry) -> bool:
     """Set up Songbuddy from a config entry."""
     device = Device(entry.data[CONF_ENDPOINT])
-    coordinator = SongpalCoordinator(hass, entry, entry.data[CONF_NAME], device)
+    coordinator = SongpalCoordinator(
+        hass, entry, entry.data.get(CONF_NAME) or entry.title, device
+    )
 
     await coordinator.async_config_entry_first_refresh()
 
@@ -117,5 +122,10 @@ async def async_setup_entry(hass: HomeAssistant, entry: SongpalConfigEntry) -> b
 
 async def async_unload_entry(hass: HomeAssistant, entry: SongpalConfigEntry) -> bool:
     """Unload a Songbuddy config entry."""
-    await entry.runtime_data.async_shutdown()
-    return await hass.config_entries.async_unload_platforms(entry, PLATFORMS)
+    # Unload the platforms first: if that fails, the coordinator (and its
+    # notification listener) must keep running for the entities that are
+    # still loaded.
+    unload_ok = await hass.config_entries.async_unload_platforms(entry, PLATFORMS)
+    if unload_ok:
+        await entry.runtime_data.async_shutdown()
+    return unload_ok

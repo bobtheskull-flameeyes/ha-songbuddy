@@ -1,44 +1,38 @@
 {
   "config": {
     "abort": {
-      "already_configured": "[%key:common::config_flow::abort::already_configured_device%]",
+      "already_configured": "Device is already configured",
+      "cannot_connect": "Failed to connect to the device",
       "not_songpal_device": "Not a Songpal device"
     },
     "error": {
-      "cannot_connect": "[%key:common::config_flow::error::cannot_connect%]"
+      "cannot_connect": "Failed to connect",
+      "invalid_endpoint": "Enter the device API endpoint, for example http://192.0.2.1:10000/sony",
+      "wrong_device": "That endpoint belongs to a different device"
     },
     "flow_title": "{name} ({host})",
     "step": {
       "init": {
         "description": "Do you want to set up {name} ({host})?"
       },
+      "reconfigure": {
+        "data": {
+          "endpoint": "Endpoint"
+        },
+        "data_description": {
+          "endpoint": "The Songpal API endpoint of the device, typically http://<device-ip>:10000/sony. Use this when the device's address has changed."
+        },
+        "description": "Update the connection details for this device. The new endpoint must belong to the same device.",
+        "title": "Reconfigure Songbuddy"
+      },
       "user": {
         "data": {
           "endpoint": "Endpoint"
+        },
+        "data_description": {
+          "endpoint": "The Songpal API endpoint of the device, typically http://<device-ip>:10000/sony"
         }
       }
-    }
-  },
-  "issues": {
-    "deprecated_yaml_import_issue_cannot_connect": {
-      "description": "Configuring {integration_title} using YAML is being removed, but the device could not be reached while importing your YAML configuration. Make sure the device is powered on and reachable and restart Home Assistant to try the import again, or remove the `{domain}` configuration from your `configuration.yaml` file and set up the integration from the UI.",
-      "title": "The {integration_title} YAML configuration import failed"
-    }
-  },
-  "services": {
-    "set_sound_setting": {
-      "description": "Change sound setting.",
-      "fields": {
-        "name": {
-          "description": "Name of the setting.",
-          "name": "[%key:common::config_flow::data::name%]"
-        },
-        "value": {
-          "description": "Value to set.",
-          "name": "Value"
-        }
-      },
-      "name": "Sets sound setting"
     }
   },
   "entity": {
@@ -46,6 +40,35 @@
       "firmware": {
         "name": "Firmware"
       }
+    }
+  },
+  "exceptions": {
+    "communication_error": {
+      "message": "Failed to {action}: {error}"
+    },
+    "invalid_option": {
+      "message": "'{option}' is not an available option for {setting}"
+    },
+    "invalid_sound_mode": {
+      "message": "'{sound_mode}' is not an available sound mode"
+    },
+    "invalid_source": {
+      "message": "'{source}' is not an available source"
+    },
+    "invalid_update_version": {
+      "message": "Firmware version {version} is not the available update"
+    },
+    "playback_not_supported": {
+      "message": "The device does not support {action}"
+    },
+    "setting_not_writable": {
+      "message": "Setting {setting} cannot be changed on this device"
+    }
+  },
+  "issues": {
+    "deprecated_yaml_import_issue_cannot_connect": {
+      "description": "Configuring {integration_title} using YAML is being removed, but the device could not be reached while importing your YAML configuration. Make sure the device is powered on and reachable and restart Home Assistant to try the import again, or remove the `{domain}` configuration from your `configuration.yaml` file and set up the integration from the UI.",
+      "title": "The {integration_title} YAML configuration import failed"
     }
   }
 }

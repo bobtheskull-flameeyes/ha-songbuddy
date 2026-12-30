@@ -1,7 +1,9 @@
 {
-  "services": {
-    "set_sound_setting": {
-      "service": "mdi:volume-high"
+  "entity": {
+    "update": {
+      "firmware": {
+        "default": "mdi:package-up"
+      }
     }
   }
 }

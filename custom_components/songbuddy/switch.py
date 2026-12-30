@@ -2,8 +2,9 @@
 
 from __future__ import annotations
 
-import logging
 from typing import Any
+
+from songpal.containers import SettingsEntry
 
 from homeassistant.components.switch import SwitchEntity
 from homeassistant.core import HomeAssistant
@@ -12,7 +13,9 @@ from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 from .coordinator import SongpalConfigEntry, SongpalCoordinator
 from .entity import SongpalSettingEntity
 
-_LOGGER = logging.getLogger(__name__)
+# The coordinator fetches state centrally; actions are serialized so the
+# device only ever handles one command at a time.
+PARALLEL_UPDATES = 1
 
 
 async def async_setup_entry(
@@ -22,28 +25,25 @@ async def async_setup_entry(
 ) -> None:
     """Set up Songpal switch entities from a config entry."""
     coordinator = entry.runtime_data
-
-    entities = [
+    async_add_entities(
         SongpalSwitchEntity(coordinator, setting)
         for setting in coordinator.settings_definitions
         if setting.type == "booleanTarget"
-    ]
-
-    async_add_entities(entities)
+    )
 
 
 class SongpalSwitchEntity(SongpalSettingEntity, SwitchEntity):
     """Representation of a Songpal boolean setting as a switch entity."""
 
-    def __init__(self, coordinator: SongpalCoordinator, setting) -> None:
+    def __init__(self, coordinator: SongpalCoordinator, setting: SettingsEntry) -> None:
         """Initialize the Songpal switch entity."""
         super().__init__(coordinator, setting)
-        # Use setting title as name
-        self._attr_name = setting.title
 
     @property
-    def is_on(self) -> bool:
-        """Return true if the switch is on."""
+    def is_on(self) -> bool | None:
+        """Return true if the switch is on, or None if unknown."""
+        if self._current_value is None:
+            return None
         return self._current_value == "on"
 
     async def async_turn_on(self, **kwargs: Any) -> None:

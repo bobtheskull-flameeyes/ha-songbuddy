@@ -1,11 +1,44 @@
+[project]
+name = "ha-songbuddy"
+version = "0.3.0"
+description = "Songbuddy for Home Assistant (development tooling only; the integration itself is in custom_components/)"
+requires-python = ">=3.14"
+dependencies = []
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+    "ruff>=0.14",
+]
+
+[tool.uv]
+package = false
+
 [tool.ruff]
-target-version = "py312"
+target-version = "py314"
 line-length = 88
 
 [tool.ruff.lint]
-select = ["E", "F", "I", "W"]
+select = [
+    "ASYNC",
+    "B",
+    "E",
+    "F",
+    "G",
+    "I",
+    "LOG",
+    "PIE",
+    "RET",
+    "RUF",
+    "SIM",
+    "UP",
+    "W",
+]
 
 [tool.ruff.lint.isort]
 known-first-party = ["homeassistant", "custom_components"]
 force-sort-within-sections = true
 combine-as-imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -9,11 +9,18 @@ from homeassistant.components.update import (
     UpdateEntity,
     UpdateEntityFeature,
 )
+from homeassistant.const import EntityCategory
 from homeassistant.core import HomeAssistant
+from homeassistant.exceptions import ServiceValidationError
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 
+from .const import DOMAIN
 from .coordinator import SongpalConfigEntry, SongpalCoordinator
-from .entity import SongpalEntity
+from .entity import SongpalEntity, async_call_device
+
+# The coordinator fetches state centrally; actions are serialized so the
+# device only ever handles one command at a time.
+PARALLEL_UPDATES = 1
 
 
 async def async_setup_entry(
@@ -30,6 +37,7 @@ class SongpalUpdateEntity(SongpalEntity, UpdateEntity):
     """Firmware update entity for Songpal devices."""
 
     _attr_device_class = UpdateDeviceClass.FIRMWARE
+    _attr_entity_category = EntityCategory.CONFIG
     _attr_supported_features = UpdateEntityFeature.INSTALL
     _attr_translation_key = "firmware"
 
@@ -57,11 +65,30 @@ class SongpalUpdateEntity(SongpalEntity, UpdateEntity):
         sw_update_info = self.coordinator.data.sw_update_info
         if sw_update_info.isUpdatable and sw_update_info.swInfo:
             return sw_update_info.swInfo.updatableVersion
-        # Return installed version when no update available
+        # Return the installed version when no update is available, so the
+        # entity reports as up to date rather than unknown.
         return self.installed_version
+
+    @property
+    def release_summary(self) -> str | None:
+        """Return the device-provided summary of the available update."""
+        sw_update_info = self.coordinator.data.sw_update_info
+        if sw_update_info.isUpdatable and sw_update_info.swInfo:
+            return sw_update_info.swInfo.swInfo or None
+        return None
 
     async def async_install(
         self, version: str | None, backup: bool, **kwargs: Any
     ) -> None:
         """Install the firmware update."""
-        await self.coordinator.device.activate_system_update()
+        if version is not None and version != self.latest_version:
+            raise ServiceValidationError(
+                translation_domain=DOMAIN,
+                translation_key="invalid_update_version",
+                translation_placeholders={"version": version},
+            )
+        await async_call_device(
+            "install the firmware update",
+            self.coordinator.device.activate_system_update,
+        )
+        await self.coordinator.async_request_refresh()
