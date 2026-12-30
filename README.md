@@ -153,7 +153,8 @@ unavailable when the device cannot be reached.
 - Unique IDs are derived from the device serial/MAC plus the setting
   ID, so they differ from Core's even for the media player.
 - The underlying `python-songpal` library is dormant upstream (last
-  release 0.16.2); Songbuddy pins that exact version, matching Core.
+  release 0.16.2); Songbuddy requires at least that version and follows Home
+  Assistant when it updates the library.
 
 ## Troubleshooting
 

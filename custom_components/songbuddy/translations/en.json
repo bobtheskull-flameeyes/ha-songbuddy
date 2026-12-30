@@ -20,7 +20,7 @@
           "endpoint": "Endpoint"
         },
         "data_description": {
-          "endpoint": "The Songpal API endpoint of the device, typically http://<device-ip>:10000/sony. Use this when the device's address has changed."
+          "endpoint": "The Songpal API endpoint of the device, typically http://192.0.2.1:10000/sony. Use this when the device's address has changed."
         },
         "description": "Update the connection details for this device. The new endpoint must belong to the same device.",
         "title": "Reconfigure Songbuddy"
@@ -30,7 +30,7 @@
           "endpoint": "Endpoint"
         },
         "data_description": {
-          "endpoint": "The Songpal API endpoint of the device, typically http://<device-ip>:10000/sony"
+          "endpoint": "The Songpal API endpoint of the device, typically http://192.0.2.1:10000/sony"
         }
       }
     }

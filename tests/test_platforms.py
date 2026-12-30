@@ -409,9 +409,10 @@ def test_manifest():
     assert manifest["categories"] == ["media_entertainment.speakers_audio"]
     assert manifest["connectivity"] == ["network"]
     assert manifest["iot_class"] == "local_push"
-    # Exact pin, matching Core, so a future library release cannot be
-    # pulled in untested or conflict with Core Songpal's requirement.
-    assert manifest["requirements"] == ["python-songpal==0.16.2"]
+    # Minimum version, not an exact pin: python-songpal is a Home
+    # Assistant dependency (Core Songpal), and hassfest requires custom
+    # integrations to follow along when Home Assistant updates it.
+    assert manifest["requirements"] == ["python-songpal>=0.16.2"]
     assert "single_config_entry" not in manifest
 
 
