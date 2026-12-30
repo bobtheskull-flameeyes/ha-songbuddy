@@ -4,15 +4,17 @@ import asyncio
 from typing import Any
 
 import probatio
+from songpal import Device
 
-from homeassistant.config_entries import SOURCE_IMPORT, ConfigEntry
-from homeassistant.const import CONF_NAME, Platform
+from homeassistant.config_entries import SOURCE_IMPORT
+from homeassistant.const import CONF_NAME
 from homeassistant.core import DOMAIN as HOMEASSISTANT_DOMAIN, HomeAssistant
 from homeassistant.data_entry_flow import FlowResultType
 from homeassistant.helpers import config_validation as cv, issue_registry as ir
 from homeassistant.helpers.typing import ConfigType
 
-from .const import CONF_ENDPOINT, DOMAIN
+from .const import CONF_ENDPOINT, DOMAIN, PLATFORMS
+from .coordinator import SongpalConfigEntry, SongpalCoordinator
 from .services import async_setup_services
 
 SONGPAL_CONFIG_SCHEMA = probatio.Schema(
@@ -31,9 +33,7 @@ CONFIG_SCHEMA = probatio.Schema(
     extra=probatio.ALLOW_EXTRA,
 )
 
-PLATFORMS = [Platform.MEDIA_PLAYER]
-
-INTEGRATION_TITLE = "Sony Songpal"
+INTEGRATION_TITLE = "Songbuddy"
 
 
 async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
@@ -102,11 +102,20 @@ async def _async_import_yaml(
     )
 
 
-async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> None:
-    """Set up songpal media player."""
+async def async_setup_entry(hass: HomeAssistant, entry: SongpalConfigEntry) -> bool:
+    """Set up Songbuddy from a config entry."""
+    device = Device(entry.data[CONF_ENDPOINT])
+    coordinator = SongpalCoordinator(hass, entry, entry.data[CONF_NAME], device)
+
+    await coordinator.async_config_entry_first_refresh()
+
+    entry.runtime_data = coordinator
+
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
+    return True
 
 
-async def async_unload_entry(hass: HomeAssistant, entry: ConfigEntry) -> None:
-    """Unload songpal media player."""
-    await hass.config_entries.async_unload_platforms_or_raise(entry, PLATFORMS)
+async def async_unload_entry(hass: HomeAssistant, entry: SongpalConfigEntry) -> bool:
+    """Unload a Songbuddy config entry."""
+    await entry.runtime_data.async_shutdown()
+    return await hass.config_entries.async_unload_platforms(entry, PLATFORMS)

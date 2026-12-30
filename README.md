@@ -9,13 +9,10 @@ independently of Core. It controls Sony Songpal ("Audio Control API")
 devices such as soundbars, AV receivers and wireless speakers — developed
 and tested against a Sony HT-A7000 soundbar.
 
-> **Status: early scaffold (0.1.1).** This release is the Core integration
-> re-homed under a distinct domain (`songbuddy`) with Marketplace
-> packaging. Additional entity platforms from the maintainer's local custom
-> version (switches, numbers, selects and an update entity for sound
-> settings such as night mode, voice enhancement, immersive audio, sound
-> mode, subwoofer/rear volume and A/V sync) are being ported in; until
-> then, functionality matches Core.
+> **Status: 0.2.0.** The maintainer's local custom version has been ported
+> in: on top of the media player, Songbuddy exposes the device's settings
+> as dedicated entities (see below), driven by a data-update coordinator
+> with push notifications from the device.
 
 ## Why a fork?
 
@@ -26,6 +23,29 @@ and tested against a Sony HT-A7000 soundbar.
   fixes and features as soon as they are ready.
 - A distinct domain (`songbuddy`) avoids colliding with the Core
   integration, so both can be installed side by side during migration.
+
+
+## Entities
+
+Beyond the media player (power, volume/mute, source, sound mode,
+play/pause/stop, next/previous track, now-playing metadata), Songbuddy
+creates entities dynamically from the settings the device itself reports,
+so the exact set depends on the model. On an HT-A7000 that includes:
+
+- **Switches** for boolean settings, e.g. Immersive Audio Enhancement,
+  Night, Voice, Network Standby, Bluetooth Standby and Auto Update.
+- **Numbers** for numeric settings, e.g. Subwoofer Volume, Rear Speakers
+  Volume and A/V Sync.
+- **Selects** for enum settings, e.g. Sound Mode, Built-in Subwoofer
+  Volume, Dual Mono, Repeat and Shuffle. (The sound-field setting stays
+  on the media player as its sound mode and is not duplicated.)
+- **Update** entity for firmware: installed/latest version, auto-update
+  state, and install.
+
+Setting entities are config-category entities; their names come from the
+device. Boolean settings that some models report as on/off enums are
+normalised to switches. The `songbuddy.set_sound_setting` entity service
+(name/value) remains available for anything not exposed as an entity.
 
 ## Installation
 
@@ -59,8 +79,10 @@ repository rather than a catalog listing.
 
 - Enable the device's quick start-up / network standby mode if you want
   Home Assistant to turn it on.
-- Volume control currently uses the first output terminal reported by
-  the device/library.
+- Volume control uses the device's (single) volume output; devices
+  reporting multiple volume controls are not supported yet.
+- Unique IDs are derived from the device serial/MAC plus the setting
+  ID, so they differ from Core's even for the media player.
 
 ## Licence and attribution
 

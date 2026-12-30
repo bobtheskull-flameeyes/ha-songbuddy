@@ -40,5 +40,12 @@
       },
       "name": "Sets sound setting"
     }
+  },
+  "entity": {
+    "update": {
+      "firmware": {
+        "name": "Firmware"
+      }
+    }
   }
 }
