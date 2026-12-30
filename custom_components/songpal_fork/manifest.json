@@ -21,8 +21,5 @@
       "st": "urn:schemas-sony-com:service:ScalarWebAPI:1"
     }
   ],
-  "version": "0.1.0",
-  "categories": [
-    "media"
-  ]
+  "version": "0.1.0"
 }
