@@ -1,6 +1,6 @@
 """Constants for the Songpal component."""
 
-DOMAIN = "songpal_fork"
+DOMAIN = "songbuddy"
 
 CONF_ENDPOINT = "endpoint"
 

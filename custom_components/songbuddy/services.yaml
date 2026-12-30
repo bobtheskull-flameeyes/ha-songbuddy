@@ -1,7 +1,7 @@
 set_sound_setting:
   target:
     entity:
-      integration: songpal_fork
+      integration: songbuddy
       domain: media_player
   fields:
     name:

@@ -1,6 +1,9 @@
-# Sony Songpal (Fork) for Home Assistant
+# Songbuddy for Home Assistant
 
-[![Open your Home Assistant instance and open a repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=bobtheskull-flameeyes&repository=ha-songpal-fork&category=integration)
+Songbuddy (a pun on Songpal — your buddy for Sony Songpal devices) is
+
+
+[![Open your Home Assistant instance and open a repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=bobtheskull-flameeyes&repository=ha-songbuddy&category=integration)
 
 A fork of Home Assistant Core's Sony Songpal integration, published as a
 Marketplace custom repository so it can be maintained and released
@@ -8,8 +11,8 @@ independently of Core. It controls Sony Songpal ("Audio Control API")
 devices such as soundbars, AV receivers and wireless speakers — developed
 and tested against a Sony HT-A7000 soundbar.
 
-> **Status: early scaffold (0.1.0).** This release is the Core integration
-> re-homed under a distinct domain (`songpal_fork`) with Marketplace
+> **Status: early scaffold (0.1.1).** This release is the Core integration
+> re-homed under a distinct domain (`songbuddy`) with Marketplace
 > packaging. Additional entity platforms from the maintainer's local custom
 > version (switches, numbers, selects and an update entity for sound
 > settings such as night mode, voice enhancement, immersive audio, sound
@@ -23,7 +26,7 @@ and tested against a Sony HT-A7000 soundbar.
 - Since 1 December 2026, Core no longer accepts new integrations and
   existing ones evolve on Core's schedule; a Marketplace fork can ship
   fixes and features as soon as they are ready.
-- A distinct domain (`songpal_fork`) avoids colliding with the Core
+- A distinct domain (`songbuddy`) avoids colliding with the Core
   integration, so both can be installed side by side during migration.
 
 ## Installation
@@ -32,10 +35,10 @@ Home Assistant 2026.11 or newer (Marketplace built in):
 
 1. Open **Settings → Marketplace** in Home Assistant.
 2. Use the badge above, or **Add from link** / custom repositories and add
-   `bobtheskull-flameeyes/ha-songpal-fork` as an **integration**.
+   `bobtheskull-flameeyes/ha-songbuddy` as an **integration**.
    (Adding a custom repository needs an administrator account with a
    GitHub connection.)
-3. Install **Sony Songpal (Fork)**, restart Home Assistant, then add it
+3. Install **Songbuddy**, restart Home Assistant, then add it
    under **Settings → Devices & services**. SSDP discovery should find
    Songpal devices; manual setup asks for the API endpoint
    (typically `http://<device-ip>:10000/sony`).
@@ -46,12 +49,12 @@ repository rather than a catalog listing.
 
 ## Migration from Core / a local custom component
 
-- The domain differs (`songpal_fork` vs `songpal`), so entities get new
+- The domain differs (`songbuddy` vs `songpal`), so entities get new
   entity IDs and unique IDs. Automations, dashboards and helpers that
   reference the old entities need updating; there is no automatic
   migration of the existing config entry.
-- The service becomes `songpal_fork.set_sound_setting`.
-- Recommended path: install the fork, add the device, update references,
+- The service becomes `songbuddy.set_sound_setting`.
+- Recommended path: install Songbuddy, add the device, update references,
   verify, then remove the old entry/custom component.
 
 ## Notes
