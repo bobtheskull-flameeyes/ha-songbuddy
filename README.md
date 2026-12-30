@@ -1,11 +1,9 @@
 # Songbuddy for Home Assistant
 
-Songbuddy (a pun on Songpal — your buddy for Sony Songpal devices) is
-
-
 [![Open your Home Assistant instance and open a repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=bobtheskull-flameeyes&repository=ha-songbuddy&category=integration)
 
-A fork of Home Assistant Core's Sony Songpal integration, published as a
+Songbuddy — a pun on Songpal, your buddy for Sony Songpal devices —
+is a fork of Home Assistant Core's Sony Songpal integration, published as a
 Marketplace custom repository so it can be maintained and released
 independently of Core. It controls Sony Songpal ("Audio Control API")
 devices such as soundbars, AV receivers and wireless speakers — developed
