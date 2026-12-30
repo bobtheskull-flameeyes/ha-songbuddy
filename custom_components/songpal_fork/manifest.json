@@ -1,0 +1,25 @@
+{
+  "domain": "songpal_fork",
+  "name": "Sony Songpal (Fork)",
+  "codeowners": [
+    "@bobtheskull-flameeyes"
+  ],
+  "config_flow": true,
+  "documentation": "https://github.com/bobtheskull-flameeyes/ha-songpal-fork",
+  "integration_type": "device",
+  "iot_class": "local_push",
+  "issue_tracker": "https://github.com/bobtheskull-flameeyes/ha-songpal-fork/issues",
+  "loggers": [
+    "songpal"
+  ],
+  "requirements": [
+    "python-songpal==0.16.2"
+  ],
+  "ssdp": [
+    {
+      "manufacturer": "Sony Corporation",
+      "st": "urn:schemas-sony-com:service:ScalarWebAPI:1"
+    }
+  ],
+  "version": "0.1.0"
+}
